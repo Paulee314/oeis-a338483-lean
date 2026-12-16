@@ -1,0 +1,68 @@
+# OEIS A338483 in Lean: no prime term greater than 31
+
+[A338483](https://oeis.org/A338483)(n) is the smallest number having exactly n smaller numbers with
+the same number of divisors: 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 35, 38, 39, 46, 51, ... The OEIS
+entry asks: are there prime terms greater than 31?
+
+This repository proves in Lean 4 with Mathlib that there are none. The statement is
+`oeis_338483_conjecture_0` from Epoch AI's OEIS Open benchmark
+([source](https://github.com/epoch-research/LeanOpenProblems/blob/6d71225ff2a3793a48d85b46c8c329d6046c473d/apn/data/oeis/Isolated/oeis_338483_conjecture_0.lean)),
+which asks for some n > 0 with a(n) prime and a(n) > 31. We prove its negation. The project is
+packaged for [Palomar](https://palomar-registry.org/).
+
+| Lean name | Statement |
+|---|---|
+| `oeis_338483_conjecture_0.disproof` | `¬ ∃ n : ℕ, n > 0 ∧ Nat.Prime (a n) ∧ a n > 31` |
+
+## The argument
+
+Write τ(k) for the number of divisors of k and π(x) for the number of primes up to x.
+
+1. **Reduction.** If a(n) = p is prime, then exactly n smaller numbers have two divisors, so
+   n = π(p) − 1. Let q be the (n + 1)-th integer with exactly four divisors. Exactly n smaller
+   numbers have four divisors, so a(n) ≤ q. It is therefore enough to show that for every prime
+   p ≥ 37 at least π(p) integers below p have exactly four divisors: then q < p, contradicting
+   a(n) = p. (For p ≤ 31 the primes really are terms, which is why the question starts at 31.)
+2. **Primes below 30000.** A kernel computation (`decide +kernel`, in ten chunks of 3000) runs
+   through 1..30000 with trial-division tests for "prime" and "exactly four divisors" and checks the
+   inequality at every prime. Soundness lemmas connect the computable tests to `Nat.Prime` and
+   `Nat.divisors`.
+3. **Primes from 30000 on.** Write p = 2n + 1. Products s·r of two distinct primes have exactly four
+   divisors. The numbers 2r with r a prime in (2, n] already match the primes up to n. For the
+   primes in (n + 1, 2n + 1], which all divide C(2n + 1, n) ≤ 4^n, there are at most
+   n·log 4 / log(n + 2). The products s·r with s in {3, 5, 7, ..., 61} and s < r ≤ 2n/s supply
+   more than that, using the lower bound π(2m)·log(2m) ≥ m·log 4 − log m, which follows from
+   4^m < m·C(2m, m) and C(2m, m) ≤ (2m)^π(2m).
+
+Every theorem uses only `propext`, `Classical.choice` and `Quot.sound` (`AxiomAudit.lean`). No
+`native_decide`.
+
+## Checks
+
+* `lake build` at Lean v4.36.0-rc1 with Mathlib v4.36.0-rc1.
+* The same proof, ported to Epoch AI's own checking setup for OEIS Open (formal-conjectures commit
+  `67338a15`, Lean v4.27.0), was accepted by
+  [Comparator](https://github.com/leanprover/comparator) against the benchmark's file, unchanged.
+* A second, independently written Lean proof of step 3 also built (Lean v4.33.1).
+
+## Files
+
+| Path | Content |
+|---|---|
+| `Challenge.lean` | The definitions and the statement, with `sorry`. This is the file to audit. |
+| `Solution.lean` | The same declaration, proved. It does not import `Challenge.lean`. |
+| `A338483/Defs.lean` | The definitions `tau`, `A047983_count` and `a`, copied verbatim from Epoch AI's file. |
+| `A338483/Proof.lean` | The proof: reduction (`A338483`), finite check (`A338483F`), large range (`A338483T`). |
+| `AxiomAudit.lean` | Prints the axioms of the main theorems. |
+| `comparator.json`, `formalization.yaml` | Palomar metadata. |
+
+## How this was made
+
+The Lean code was written by Claude (Anthropic) agent sessions at the author's direction; the
+informal argument came out of the same work. The author is not a professional mathematician. No
+human expert has reviewed it.
+
+## License
+
+Apache-2.0. The definitions and statement are adapted from Epoch AI's OEIS Open benchmark
+(Apache-2.0, "The Formal Conjectures Authors").

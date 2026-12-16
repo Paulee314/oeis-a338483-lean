@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A338483 has no prime term greater than 31"
+  description: >-
+    A338483(n) is the smallest number having exactly n smaller numbers with the same number of
+    divisors. The OEIS entry (Ivan N. Ianakiev, 2020) asks whether there are prime terms greater
+    than 31; Epoch AI's OEIS Open benchmark states this as oeis_338483_conjecture_0. This project
+    proves in Lean 4 with Mathlib that the answer is no: no term a(n) with n > 0 is a prime greater
+    than 31. If a(n) = p is prime, then n = π(p) − 1, and a(n) is at most the (n + 1)-th integer
+    with exactly four divisors. So it suffices that every prime p ≥ 37 has at least π(p) integers
+    with exactly four divisors below it. This is checked by kernel computation (decide +kernel) for
+    p < 30000 and proved for p ≥ 30000 by counting products of a small prime and a larger prime,
+    with lower bounds for π from the central binomial coefficient.
+  authors:
+    - "Paul Lee"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Paul Lee"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N37", "11Y55"]
+
+sources:
+  - title: "A338483: a(n) is the smallest number having n smaller numbers with the same number of divisors"
+    authors:
+      - "Ivan N. Ianakiev"
+    type: "web page"
+    location: "https://oeis.org/A338483"
+    relationship: "background"
+    note: >-
+      The OEIS entry, created October 30, 2020, whose comment asks "Are there prime terms greater
+      than 31?"
+  - title: "OEIS A338483: proof that there is no prime term greater than 31 (December 2026)"
+    authors:
+      - "Paul Lee"
+    type: "web post"
+    location: "https://github.com/Paulee314/oeis-a338483-lean"
+    relationship: "formalizes"
+    note: >-
+      The informal argument (README of this repository and the module docstring of
+      A338483/Proof.lean) was found with an AI model at the author's direction; this project
+      formalizes it.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/epoch-research/LeanOpenProblems/blob/6d71225ff2a3793a48d85b46c8c329d6046c473d/apn/data/oeis/Isolated/oeis_338483_conjecture_0.lean"
+    relationship: "builds-on"
+    note: >-
+      The compared statement is oeis_338483_conjecture_0.disproof from this file, the negation of
+      oeis_338483_conjecture_0, with its definitions copied verbatim and the import changed from
+      FormalConjectures.Util.ProblemImports to Mathlib.
+
+status:
+  scope: >-
+    The compared theorem is proved in full. The finite range 37 ≤ p < 30000 is a kernel
+    computation (decide +kernel, ten chunks of 3000), not native_decide.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude agent sessions (claude.ai) with a shell on the author's computer"
+      tool_setup: >-
+        AI-generated: the agents wrote all Lean code, compiled it and iterated on compiler errors.
+        One session wrote the reduction and the finite check; a second, separate session wrote a
+        first version of the large range, which the first session then reworked for this version
+        of Mathlib. The author chose the problem, directed the work, and published it.
+      cost:
+        wall_time: "about one day of agent time in December 2026"
+        spend_usd: "subscription-based"
+        hardware: "Apple Mac Studio for the Lean builds; cloud container for drafting"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The author is not a professional mathematician and did not write the Lean code by hand. The
+    informal argument was also produced with Claude at the author's direction.
+
+fidelity:
+  divergences: >-
+    None known. The definitions are Epoch AI's, copied verbatim, and the statement is the negation
+    of oeis_338483_conjecture_0. Before this package, the same proof was ported to Epoch AI's own
+    checking setup for OEIS Open (formal-conjectures commit 67338a157bbb8d87e9a349d662f82a868bda6327,
+    Lean v4.27.0) and Comparator accepted it there against the benchmark's own file. The set in the
+    definition of a is never empty (every n is reached by a large enough integer with exactly four
+    divisors), so sInf does not fall back to 0.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (Anthropic), a separate agent session"
+  notes: >-
+    A second agent session wrote an independent Lean proof of the large range, which also built.
+    The fully elaborated statement was compared between Challenge.lean and Solution.lean. No human
+    expert has reviewed this work.
+
+alignment:
+  namespace: "A338483"
+  statements:
+    - source: "The question in the OEIS entry A338483: are there prime terms greater than 31?"
+      lean: "oeis_338483_conjecture_0.disproof"
+      module: "Solution"
+      status: "proved"
+      note: "No term a(n) with n > 0 is a prime greater than 31."
+
+acknowledgements: >-
+  Mathlib; Epoch AI's OEIS Open benchmark for the statement; the OEIS.
