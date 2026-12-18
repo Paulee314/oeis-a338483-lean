@@ -1,5 +1,7 @@
 # OEIS A338483 in Lean: no prime term greater than 31
 
+[![Lean build and axiom audit](https://github.com/Paulee314/oeis-a338483-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Paulee314/oeis-a338483-lean/actions/workflows/lean.yml)
+
 [A338483](https://oeis.org/A338483)(n) is the smallest number having exactly n smaller numbers with
 the same number of divisors: 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 35, 38, 39, 46, 51, ... The OEIS
 entry asks: are there prime terms greater than 31?
