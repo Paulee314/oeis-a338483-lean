@@ -8,6 +8,7 @@ authors:
 title: "OEIS A338483 in Lean: no prime term greater than 31"
 version: "1.0.0"
 date-released: "2026-12-18"
+doi: "10.5281/zenodo.25396582"
 license: "Apache-2.0"
 url: "https://github.com/Paulee314/oeis-a338483-lean"
 repository-code: "https://github.com/Paulee314/oeis-a338483-lean"
