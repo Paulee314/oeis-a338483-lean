@@ -36,13 +36,15 @@ sources:
   - title: "OEIS A338483: proof that there is no prime term greater than 31 (December 2026)"
     authors:
       - "Paul Lee"
-    type: "web post"
+    type: "original-proof"
     location: "https://github.com/Paulee314/oeis-a338483-lean"
-    relationship: "formalizes"
+    relationship: "other"
     note: >-
-      The informal argument (README of this repository and the module docstring of
-      A338483/Proof.lean) was found with an AI model at the author's direction; this project
-      formalizes it.
+      The disproof was first presented with this formalization, in December 2026; there is no
+      earlier presentation. The informal argument (README of this repository and the module
+      docstring of A338483/Proof.lean) was found with an AI model at the author's direction and
+      developed together with the Lean proof in the same project. The OEIS question above is
+      background.
     license: "Apache-2.0"
     author_endorsement: "participated"
 
