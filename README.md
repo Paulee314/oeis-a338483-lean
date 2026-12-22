@@ -1,6 +1,6 @@
 # OEIS A338483 in Lean: no prime term greater than 31
 
-[![Lean build and axiom audit](https://github.com/Paulee314/oeis-a338483-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Paulee314/oeis-a338483-lean/actions/workflows/lean.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25396582.svg)](https://doi.org/10.5281/zenodo.25396582)
+[![Lean build and axiom audit](https://github.com/Paulee314/oeis-a338483-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Paulee314/oeis-a338483-lean/actions/workflows/lean.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25396582.svg)](https://doi.org/10.5281/zenodo.25396582) [![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000128.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000128)
 
 [A338483](https://oeis.org/A338483)(n) is the smallest number having exactly n smaller numbers with
 the same number of divisors: 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 35, 38, 39, 46, 51, ... The OEIS
@@ -10,7 +10,9 @@ This repository proves in Lean 4 with Mathlib that there are none. The statement
 `oeis_338483_conjecture_0` from Epoch AI's OEIS Open benchmark
 ([source](https://github.com/epoch-research/LeanOpenProblems/blob/6d71225ff2a3793a48d85b46c8c329d6046c473d/apn/data/oeis/Isolated/oeis_338483_conjecture_0.lean)),
 which asks for some n > 0 with a(n) prime and a(n) > 31. We prove its negation. The project is
-packaged for [Palomar](https://palomar-registry.org/).
+registered with [Palomar](https://palomar-registry.org/) as
+[PALOMAR-2026-12-22-000128](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000128),
+which certifies commit `03e1c7f`.
 
 | Lean name | Statement |
 |---|---|
