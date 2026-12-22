@@ -29,15 +29,22 @@ Write τ(k) for the number of divisors of k and π(x) for the number of primes u
    through 1..30000 with trial-division tests for "prime" and "exactly four divisors" and checks the
    inequality at every prime. Soundness lemmas connect the computable tests to `Nat.Prime` and
    `Nat.divisors`.
-3. **Primes from 30000 on.** Write p = 2n + 1. Products s·r of two distinct primes have exactly four
-   divisors. The numbers 2r with r a prime in (2, n] already match the primes up to n. For the
-   primes in (n + 1, 2n + 1], which all divide C(2n + 1, n) ≤ 4^n, there are at most
-   n·log 4 / log(n + 2). The products s·r with s in {3, 5, 7, ..., 61} and s < r ≤ 2n/s supply
-   more than that, using the lower bound π(2m)·log(2m) ≥ m·log 4 − log m, which follows from
-   4^m < m·C(2m, m) and C(2m, m) ≤ (2m)^π(2m).
+3. **Primes from 30000 on.** Write p = 2n + 1, so n ≥ 15000. Products s·r of two distinct primes
+   s < r have exactly four divisors, and different pairs give different products. The numbers 2r
+   with r a prime in (2, n] are π(n) − 1 such products, one fewer than the number of primes up
+   to n. Of the remaining primes up to p, at most one is n + 1, and the rest lie in
+   (n + 1, 2n + 1]. Each of those is at least n + 2, and their product is at most
+   C(2n + 1, n) ≤ 4^n (Mathlib's primorial bound `primorial_add_le`), so there are at most
+   n·log 4 / log(n + 2) of them (`upper_primes`). So π(p) is at most π(n) + 1 plus that count,
+   and it is enough that the products s·r ≤ 2n, with s one of the 17 odd primes up to 61
+   (3, 5, 7, 11, ..., 59, 61) and r a prime with s < r ≤ 2n/s, number at least two more than the
+   primes in (n + 1, 2n + 1]. They do, by the lower bound π(2m)·log(2m) ≥ m·log 4 − log m
+   (`pi_lower_even`), which follows from 4^m < m·C(2m, m) and C(2m, m) ≤ (2m)^π(2m). Two small
+   numerical facts used here are also checked by `decide +kernel`: the sum of π(s) over those 17
+   primes is 170 (`sum_pi_S`), and π(2) = 1 (`pi_two`).
 
-Every theorem uses only `propext`, `Classical.choice` and `Quot.sound` (`AxiomAudit.lean`). No
-`native_decide`.
+The compared theorem and its main supporting results use only `propext`, `Classical.choice` and
+`Quot.sound` (`AxiomAudit.lean`). No `native_decide`.
 
 ## Checks
 
@@ -45,7 +52,11 @@ Every theorem uses only `propext`, `Classical.choice` and `Quot.sound` (`AxiomAu
 * The same proof, ported to Epoch AI's own checking setup for OEIS Open (formal-conjectures commit
   `67338a15`, Lean v4.27.0), was accepted by
   [Comparator](https://github.com/leanprover/comparator) against the benchmark's file, unchanged.
-* A second, independently written Lean proof of step 3 also built (Lean v4.33.1).
+* A second agent session wrote a separate Lean proof of step 3, which built under Lean v4.33.1.
+  That session did not inspect the proof in this repository. Its proof was later adapted into
+  step 3 here, so it is an earlier version of that step and not a further verification of it.
+* The fully elaborated theorem statement and its definitions were printed from `Challenge.lean` and
+  from `Solution.lean` and were identical. This compares statements only, not proofs.
 
 ## Files
 

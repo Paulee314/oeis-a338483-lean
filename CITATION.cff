@@ -12,7 +12,7 @@ doi: "10.5281/zenodo.25396582"
 license: "Apache-2.0"
 url: "https://github.com/Paulee314/oeis-a338483-lean"
 repository-code: "https://github.com/Paulee314/oeis-a338483-lean"
-abstract: "A Lean 4 and Mathlib proof that OEIS A338483 (the smallest number having exactly n smaller numbers with the same number of divisors) has no prime term greater than 31, disproving the conjecture oeis_338483_conjecture_0 of Epoch AI's OEIS Open benchmark. Kernel computation up to 30000, an elementary counting argument beyond it, a Comparator statement check and an axiom audit (only propext, Classical.choice and Quot.sound). Proofs written by AI agents at the author's direction and checked by Lean."
+abstract: "A Lean 4 and Mathlib proof that OEIS A338483 (the smallest number having exactly n smaller numbers with the same number of divisors) has no prime term greater than 31, answering the question in the OEIS entry (\"Are there prime terms greater than 31?\") in the negative. The statement proved is the negation of oeis_338483_conjecture_0 from Epoch AI's OEIS Open benchmark. Kernel computation up to 30000, an elementary counting argument beyond it, a Comparator statement check and an axiom audit (only propext, Classical.choice and Quot.sound). Proofs written by AI agents at the author's direction and checked by Lean."
 keywords:
   - "OEIS A338483"
   - "number of divisors"

@@ -36,15 +36,20 @@ sources:
   - title: "OEIS A338483: proof that there is no prime term greater than 31 (December 2026)"
     authors:
       - "Paul Lee"
+    id: "https://github.com/Paulee314/oeis-a338483-lean"
     type: "original-proof"
-    location: "https://github.com/Paulee314/oeis-a338483-lean"
+    location: "README.md (section \"The argument\") and the module docstring of A338483/Proof.lean"
     relationship: "other"
     note: >-
-      The disproof was first presented with this formalization, in December 2026; there is no
-      earlier presentation. The informal argument (README of this repository and the module
-      docstring of A338483/Proof.lean) was found with an AI model at the author's direction and
-      developed together with the Lean proof in the same project. The OEIS question above is
-      background.
+      This proof was presented in this repository, together with the formalization, in December
+      2026. Zenodo v1.0.0 (doi:10.5281/zenodo.25396582) archives an earlier release of this
+      repository, not its current state. The entry is typed
+      original-proof because the proof was developed for this formalization rather than
+      transcribed from a published source. Whether the result was proved or presented earlier
+      elsewhere is not known; no priority is claimed. The informal argument (README of this
+      repository and the module docstring of A338483/Proof.lean) was found with an AI model at the
+      author's direction and developed together with the Lean proof in the same project. The OEIS
+      question above is background.
     license: "Apache-2.0"
     author_endorsement: "participated"
 
@@ -59,10 +64,13 @@ related_formalizations:
 status:
   scope: >-
     The compared theorem is proved in full. The finite range 37 ≤ p < 30000 is a kernel
-    computation (decide +kernel, ten chunks of 3000), not native_decide.
+    computation (decide +kernel, ten chunks of 3000), not native_decide. decide +kernel is also
+    used twice in the large-range proof (p ≥ 30000), for two small numerical facts: sum_pi_S (the
+    sum of π(s) over the 17 odd primes s ≤ 61 is 170) and pi_two (π(2) = 1). native_decide is not
+    used anywhere.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
@@ -86,21 +94,32 @@ automation:
 
 fidelity:
   divergences: >-
-    None known. The definitions are Epoch AI's, copied verbatim, and the statement is the negation
-    of oeis_338483_conjecture_0. Before this package, the same proof was ported to Epoch AI's own
+    One known divergence from the OEIS entry, in indexing: OEIS A338483 has offset 1, so the
+    sequence has no term a(0), while the Lean definition is total on ℕ and gives a 0 = 0 (m = 0
+    has no smaller positive integers, so it belongs to the set whose infimum is taken). This is
+    harmless: 0 is not prime, and the theorem restricts to n > 0. Otherwise none known. The
+    definitions are Epoch AI's, copied verbatim, and the statement is the negation of
+    oeis_338483_conjecture_0. Before this package, the same proof was ported to Epoch AI's own
     checking setup for OEIS Open (formal-conjectures commit 67338a157bbb8d87e9a349d662f82a868bda6327,
     Lean v4.27.0) and Comparator accepted it there against the benchmark's own file. The set in the
     definition of a is never empty (every n is reached by a large enough integer with exactly four
     divisors), so sInf does not fall back to 0.
 
 review:
-  status: "agent-reviewed"
-  reviewers:
-    - "Claude Opus 5.5 (Anthropic), a separate agent session"
+  status: "self-assessed"
+  reviewers: []
   notes: >-
-    A second agent session wrote an independent Lean proof of the large range, which also built.
-    The fully elaborated statement was compared between Challenge.lean and Solution.lean. No human
-    expert has reviewed this work.
+    No independent review of the submitted proof has taken place; the checks below were run
+    within the project itself.
+    Separate proof of the large range: a second agent session wrote its own Lean proof of the
+    large range (p ≥ 30000), which built under Lean v4.33.1. That session did not inspect the
+    submitted proof. Its proof was later adapted into the large-range part of the submitted proof
+    (see automation), so it is an earlier version of that part and not a further verification of
+    it.
+    Statement comparison (a separate check, not part of that session's work): the fully elaborated
+    theorem statement and its definitions were printed from Challenge.lean and from Solution.lean
+    and were identical. This compares statements only, not proofs.
+    No human expert has reviewed this work.
 
 alignment:
   namespace: "A338483"
